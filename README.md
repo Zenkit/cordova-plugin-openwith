@@ -16,6 +16,7 @@ It differs from the documentation below in these points:
   - On iOS `uri` is a `file://` uri of a copy in the App Group container. Copies are removed on the next app launch.
   - On Android `uri` is the shared `content://` uri.
 - Android handles `SEND` and `SEND_MULTIPLE`, `VIEW` intents are ignored.
+- On Android `init()` hands over the intent the app was started with only once, not again after a page reload.
 - iOS needs cordova-ios 7 or later. The App Group is `group.<bundle id>.shareextension`, the bundle id is read from the Xcode project.
   `IOS_GROUP_IDENTIFIER`, `SHAREEXT_PROVISIONING_PROFILE` and `SHAREEXT_DEVELOPMENT_TEAM` aren't supported,
   the extension uses the signing settings of the build config (`build.json`).

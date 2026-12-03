@@ -61,6 +61,9 @@ public class OpenWithPlugin extends CordovaPlugin {
     /** Intents added before the handler has been registered */
     private ArrayList pendingIntents = new ArrayList(); //NOPMD
 
+    /** The activity's launch intent once init() has handled it, so a page reload doesn't share it again */
+    private Intent handledLaunchIntent;
+
     /**
      * Called when the WebView does a top-level navigation or refreshes.
      *
@@ -133,7 +136,14 @@ public class OpenWithPlugin extends CordovaPlugin {
             log(WARN, "init() -> invalidAction");
             return false;
         }
-        onNewIntent(cordova.getActivity().getIntent());
+        // NOTE: The activity keeps its launch intent, and init() runs on every page load.
+        final Intent intent = cordova.getActivity().getIntent();
+        if (intent == handledLaunchIntent) {
+            processPendingIntents();
+        } else {
+            handledLaunchIntent = intent;
+            onNewIntent(intent);
+        }
         log(DEBUG, "init() -> ok");
         return PluginResultSender.ok(context);
     }
